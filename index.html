@@ -16,7 +16,7 @@
 <nav class="navbar" role="navigation" aria-label="Main navigation">
     <div class="container">
         <div class="nav-inner">
-            <a href="#" class="nav-logo">
+            <a href="index.html" class="nav-logo">
                 <span class="logo-icon">&lt;/&gt;</span>
                 <span class="logo-text">WebDev Prep</span>
             </a>
@@ -38,21 +38,21 @@
                 <div class="hero-badge">
                     <span class="badge-pill badge-orange">MCQ & Written Exam Preparation</span>
                 </div>
-                <div class="hero-model-test-badge" onclick="switchToModelTest()">
+                <a href="model-test.html" class="hero-model-test-badge">
                     <span class="mt-badge-icon">🔥</span>
                     <span>Model Test Available — Test Your Skills Now!</span>
                     <span class="mt-badge-arrow">→</span>
-                </div>
+                </a>
                 <h1 class="hero-title">Web Design &amp; Development<br><span class="text-gradient">Question Bank</span></h1>
                 <p class="hero-desc">
                     Master HTML, CSS, JavaScript, Bootstrap &amp; more with <strong>1350+ curated questions</strong> 
                     designed for both MCQ and written exam preparation. Take a timed model test and see where you rank!
                 </p>
                 <div class="hero-actions">
-                    <button class="btn btn-hero-primary" onclick="switchToModelTest()">
+                    <a href="model-test.html" class="btn btn-hero-primary">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12h6M12 9v6"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
                         Start Model Test
-                    </button>
+                    </a>
                     <div class="hero-author">
                         <span class="author-avatar">R</span>
                         <span class="author-by">Curated by</span>
@@ -62,11 +62,11 @@
             </div>
             <div class="hero-stats">
                 <div class="stat-card stat-glass">
-                    <span class="stat-number" id="totalMcqDisplay">0</span>
+                    <span class="stat-number">1050+</span>
                     <span class="stat-label">MCQ Questions</span>
                 </div>
                 <div class="stat-card stat-glass">
-                    <span class="stat-number" id="totalWrittenDisplay">0</span>
+                    <span class="stat-number">300+</span>
                     <span class="stat-label">Written Q&amp;A</span>
                 </div>
                 <div class="stat-card stat-glass">
@@ -74,7 +74,7 @@
                     <span class="stat-label">Topics Covered</span>
                 </div>
                 <div class="stat-card stat-glass">
-                    <span class="stat-number" id="curatedCountDisplay">0</span>
+                    <span class="stat-number">228</span>
                     <span class="stat-label">Curated Questions</span>
                 </div>
             </div>
@@ -82,91 +82,42 @@
     </div>
 </header>
 
-<section class="filters sticky-filters" id="filtersSection">
+<section class="section-cards-section">
     <div class="container">
-        <div class="filter-row">
-            <div class="filter-group filter-topics" id="topicPills">
-                <button class="pill active" data-topic="all">All Topics</button>
-                <button class="pill" data-topic="HTML">HTML</button>
-                <button class="pill" data-topic="CSS">CSS</button>
-                <button class="pill" data-topic="JavaScript">JavaScript</button>
-                <button class="pill" data-topic="Bootstrap">Bootstrap</button>
-                <button class="pill" data-topic="Localhost">Localhost</button>
-                <button class="pill" data-topic="Website Basics">Website Basics</button>
-            </div>
-            <div class="filter-group filter-levels" id="levelPills">
-                <button class="pill pill-sm active" data-level="all">All Levels</button>
-                <button class="pill pill-sm" data-level="Basic">Basic</button>
-                <button class="pill pill-sm" data-level="Intermediate">Intermediate</button>
-                <button class="pill pill-sm" data-level="Advanced">Advanced</button>
-            </div>
-        </div>
-        <div class="filter-row filter-row-secondary">
-            <div class="search-wrapper">
-                <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-                <input type="text" id="searchInput" class="search-input" placeholder="Search questions, topics, keywords...">
-                <button class="btn btn-search" id="searchBtn">Search</button>
-            </div>
-            <div class="filter-actions">
-                <button class="btn btn-outline btn-reveal-all" id="revealAllBtn">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                    Reveal All
-                </button>
-                <button class="btn btn-outline btn-random" id="randomBtn">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
-                    Random Q
-                </button>
-            </div>
+        <div class="section-cards">
+            <a href="model-test.html" class="nav-card">
+                <div class="nav-card-icon nav-card-mt">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                </div>
+                <h3 class="nav-card-title">Model Test</h3>
+                <p class="nav-card-desc">Timed exam with 30 random questions. Compete for the top of the leaderboard!</p>
+                <span class="nav-card-arrow">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </span>
+            </a>
+            <a href="mcq.html" class="nav-card">
+                <div class="nav-card-icon nav-card-mcq">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+                </div>
+                <h3 class="nav-card-title">MCQ Practice</h3>
+                <p class="nav-card-desc">1000+ multiple choice questions with detailed explanations across all topics.</p>
+                <span class="nav-card-arrow">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </span>
+            </a>
+            <a href="short-ques.html" class="nav-card">
+                <div class="nav-card-icon nav-card-written">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                </div>
+                <h3 class="nav-card-title">Short Questions</h3>
+                <p class="nav-card-desc">300+ written Q&amp;A for in-depth conceptual exam preparation.</p>
+                <span class="nav-card-arrow">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </span>
+            </a>
         </div>
     </div>
 </section>
-
-<main class="main-content">
-    <div class="container">
-
-        <section class="section" id="mcqSection">
-            <div class="section-header">
-                <div>
-                    <h2 class="section-title">MCQ Practice Set</h2>
-                    <p class="section-subtitle" id="mcqSubtitle">Showing <span id="showingCount">0</span> of <span id="totalCount">0</span> questions</p>
-                </div>
-                <div class="section-controls">
-                    <span class="page-indicator">Page <span id="currentPage">1</span> of <span id="totalPages">1</span></span>
-                </div>
-            </div>
-
-            <div class="topic-distribution" id="topicDistribution"></div>
-
-            <div class="mcq-grid" id="mcqGrid" role="list"></div>
-
-            <div class="pagination" id="pagination">
-                <button class="btn btn-outline" id="prevBtn" disabled>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
-                    Previous
-                </button>
-                <div class="page-dots" id="pageDots"></div>
-                <button class="btn btn-outline" id="nextBtn">
-                    Next
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-                </button>
-            </div>
-        </section>
-
-        <section class="section" id="writtenSection">
-            <div class="section-header">
-                <div>
-                    <h2 class="section-title">Written Section / Short Questions &amp; Answers</h2>
-                    <p class="section-subtitle">Read the question, think of your answer, then reveal the solution.</p>
-                </div>
-            </div>
-            <div class="written-grid" id="writtenGrid"></div>
-            <div class="text-center mt-3">
-                <button class="btn btn-primary" id="loadMoreBtn">Load More Q&amp;A</button>
-            </div>
-        </section>
-
-    </div>
-</main>
 
 <footer class="footer">
     <div class="container">
@@ -178,17 +129,17 @@
             <div class="footer-links">
                 <h4>Topics</h4>
                 <ul>
-                    <li><a href="#" data-topic="HTML">HTML</a></li>
-                    <li><a href="#" data-topic="CSS">CSS</a></li>
-                    <li><a href="#" data-topic="JavaScript">JavaScript</a></li>
-                    <li><a href="#" data-topic="Bootstrap">Bootstrap</a></li>
+                    <li><a href="mcq.html">HTML</a></li>
+                    <li><a href="mcq.html">CSS</a></li>
+                    <li><a href="mcq.html">JavaScript</a></li>
+                    <li><a href="mcq.html">Bootstrap</a></li>
                 </ul>
             </div>
             <div class="footer-links">
                 <h4>More</h4>
                 <ul>
-                    <li><a href="#" data-topic="Localhost">Localhost</a></li>
-                    <li><a href="#" data-topic="Website Basics">Website Basics</a></li>
+                    <li><a href="mcq.html">Localhost</a></li>
+                    <li><a href="mcq.html">Website Basics</a></li>
                 </ul>
             </div>
             <div class="footer-author">
@@ -208,165 +159,7 @@
     </div>
 </footer>
 
-</div> <!-- end pageMain -->
+</div>
 
-<!-- ===== MODEL TEST PAGE ===== -->
-<div class="page page-model-test" id="pageModelTest" style="display:none">
-
-    <div class="mt-nav">
-        <div class="container">
-            <div class="mt-nav-inner">
-                <button class="btn btn-back" onclick="switchToMain()">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                    Back to Questions
-                </button>
-                <span class="mt-nav-title">&lt;/&gt; WebDev Prep — Model Test</span>
-            </div>
-        </div>
-    </div>
-
-    <!-- Entry Screen -->
-    <div class="mt-screen" id="mtEntry">
-        <div class="container">
-            <div class="mt-entry-card">
-                <div class="mt-entry-icon">📝</div>
-                <h2>Model Test</h2>
-                <p class="mt-entry-desc">Test your knowledge with 30 random questions from our bank of 1000+ MCQs. You have 15 minutes. Complete all questions to see your score and rank on the leaderboard!</p>
-                <div class="mt-entry-info">
-                    <div class="mt-info-item"><span>30</span> Questions</div>
-                    <div class="mt-info-item"><span>15 min</span> Time Limit</div>
-                    <div class="mt-info-item"><span>All Topics</span> Random Mix</div>
-                </div>
-                <button class="btn btn-primary btn-lg mt-entry-btn" onclick="showMtRegister()">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12h6M12 9v6"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
-                    Start Model Test
-                </button>
-                <button class="btn btn-outline btn-lg mt-entry-btn" onclick="showMtLeaderboard()">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 010-5C7 4 8 6 8 9m10-3h1.5a2.5 2.5 0 010 5H18m-9 7l2 3 4-1 2 3"/><path d="M8 9h8v8a4 4 0 01-8 0V9z"/></svg>
-                    View Leaderboard
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Register Screen -->
-    <div class="mt-screen" id="mtRegister" style="display:none">
-        <div class="container">
-            <div class="mt-register-card">
-                <h3>Enter Your Details</h3>
-                <p class="mt-register-desc">Your information is stored locally and used only for the leaderboard.</p>
-                <div class="mt-form-group">
-                    <label for="mtName">Your Name</label>
-                    <input type="text" id="mtName" class="mt-input" placeholder="e.g. John Doe" maxlength="30">
-                </div>
-                <div class="mt-form-group">
-                    <label for="mtMobile">Mobile Number</label>
-                    <input type="tel" id="mtMobile" class="mt-input" placeholder="e.g. 017XXXXXXXX" maxlength="15">
-                </div>
-                <div class="mt-form-actions">
-                    <button class="btn btn-back" onclick="showMtEntry()">Back</button>
-                    <button class="btn btn-primary btn-lg" onclick="startExam()">Start Exam →</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Exam Screen -->
-    <div class="mt-screen" id="mtExam" style="display:none">
-        <div class="mt-exam-header">
-            <div class="container">
-                <div class="mt-exam-header-inner">
-                    <div class="mt-timer" id="mtTimer">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-                        <span id="mtTimerDisplay">15:00</span>
-                    </div>
-                    <div class="mt-progress-text">Question <span id="mtCurrentQNum">1</span> of 30</div>
-                    <div class="mt-answered-count"><span id="mtAnsweredCount">0</span>/30 answered</div>
-                </div>
-            </div>
-        </div>
-        <div class="container mt-exam-body">
-            <div class="mt-nav-pills" id="mtNavPills"></div>
-            <div class="mt-question-area" id="mtQuestionArea"></div>
-            <div class="mt-exam-footer">
-                <button class="btn btn-outline" id="mtPrevBtn" onclick="mtPrevQuestion()">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
-                    Previous
-                </button>
-                <button class="btn btn-primary" id="mtNextBtn" onclick="mtNextQuestion()">
-                    Next
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-                </button>
-                <button class="btn btn-success" id="mtSubmitBtn" onclick="submitExam()" disabled>
-                    Submit Test
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Result Screen -->
-    <div class="mt-screen" id="mtResult" style="display:none">
-        <div class="container">
-            <div class="mt-result-card">
-                <div class="mt-result-header">
-                    <div class="mt-result-icon" id="mtResultIcon">🎉</div>
-                    <h2>Test Complete!</h2>
-                </div>
-                <div class="mt-result-stats">
-                    <div class="mt-result-stat">
-                        <span class="mt-result-stat-num" id="mtResultScore">0</span>
-                        <span class="mt-result-stat-label">Score / 30</span>
-                    </div>
-                    <div class="mt-result-stat">
-                        <span class="mt-result-stat-num" id="mtResultPercent">0%</span>
-                        <span class="mt-result-stat-label">Percentage</span>
-                    </div>
-                    <div class="mt-result-stat">
-                        <span class="mt-result-stat-num" id="mtResultRank">-</span>
-                        <span class="mt-result-stat-label">Rank</span>
-                    </div>
-                </div>
-                <div class="mt-result-review" id="mtResultReview"></div>
-                <div class="mt-result-actions">
-                    <button class="btn btn-primary" onclick="showMtLeaderboard()">View Leaderboard</button>
-                    <button class="btn btn-outline" onclick="showMtEntry()">Try Again</button>
-                    <button class="btn btn-outline" onclick="switchToMain()">Back to Questions</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Leaderboard Screen -->
-    <div class="mt-screen" id="mtLeaderboard" style="display:none">
-        <div class="container">
-            <div class="mt-leaderboard-card">
-                <div class="mt-leaderboard-header">
-                    <h2>🏆 Leaderboard</h2>
-                    <p>Top scores from all model test attempts.</p>
-                </div>
-                <div class="mt-leaderboard-table-wrap">
-                    <table class="mt-leaderboard-table">
-                        <thead>
-                            <tr>
-                                <th>Rank</th>
-                                <th>Name</th>
-                                <th>Score</th>
-                                <th>Date</th>
-                            </tr>
-                        </thead>
-                        <tbody id="mtLeaderboardBody"></tbody>
-                    </table>
-                </div>
-                <div class="mt-leaderboard-actions">
-                    <button class="btn btn-outline" onclick="showMtEntry()">Back</button>
-                    <button class="btn btn-outline" onclick="switchToMain()">Back to Questions</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-</div> <!-- end pageModelTest -->
-
-<script src="script.js"></script>
 </body>
 </html>
