@@ -1,0 +1,1676 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NSDA Level 3 Prep | Web Design & Development</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <style>
+:root {
+    --bg-main: #fff9f3;
+    --bg-light: #ffffff;
+    --ink: #1f2a37;
+    --ink-soft: #5b6472;
+    --brand: #e85d04;
+    --brand-dark: #ca4f03;
+    --line: #f2ddd0;
+    --mint: #0f766e;
+    --sky: #d9f2ff;
+    --peach: #fff0dd;
+    --sun: #ffd166;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    color: var(--ink);
+    background:
+        radial-gradient(circle at top right, #ffe5d1, transparent 40%),
+        radial-gradient(circle at left 20%, #fff3c4, transparent 28%),
+        linear-gradient(180deg, #fffaf4 0%, #fff4ea 100%);
+}
+
+.top-bar {
+    background-color: #fff;
+    border-bottom: 1px solid var(--line);
+}
+
+.top-links a {
+    text-decoration: none;
+    color: var(--ink-soft);
+    font-size: 14px;
+    transition: color 0.2s ease;
+}
+
+.top-links a:hover {
+    color: var(--brand);
+}
+
+.site-header {
+    background: var(--bg-light);
+    border-bottom: 1px solid var(--line);
+}
+
+.logo-text {
+    color: var(--brand);
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+}
+
+.btn-search {
+    background: var(--mint);
+    color: #fff;
+    border-color: var(--mint);
+}
+
+.btn-search:hover {
+    background: #0c5d57;
+    border-color: #0c5d57;
+    color: #fff;
+}
+
+.btn-cart {
+    background: #fff;
+    border: 1px solid var(--brand);
+    color: var(--brand);
+    font-weight: 600;
+}
+
+.btn-cart:hover {
+    background: var(--brand);
+    color: #fff;
+}
+
+.cart-badge {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--brand);
+    color: #fff;
+    margin-left: 8px;
+    font-size: 12px;
+}
+
+.site-nav {
+    background: #1f2937;
+}
+
+.site-nav .navbar-toggler {
+    background: #fff;
+}
+
+.site-nav .nav-link {
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+}
+
+.site-nav .nav-link:hover,
+.site-nav .nav-link.active {
+    color: #fff;
+    background: var(--brand);
+}
+
+.banner-img {
+    height: 420px;
+    object-fit: cover;
+}
+
+.section-title {
+    font-family: "Baloo 2", cursive;
+    color: #293241;
+    font-weight: 700;
+}
+
+.product-card {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 30px rgba(31, 42, 55, 0.14);
+}
+
+.product-card img {
+    height: 210px;
+    object-fit: cover;
+}
+
+.price-tag {
+    color: var(--brand);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.btn-add-cart {
+    background: var(--brand);
+    color: #fff;
+    border: none;
+}
+
+.btn-add-cart:hover {
+    background: var(--brand-dark);
+    color: #fff;
+}
+
+.custom-breadcrumb {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 16px;
+}
+
+.custom-breadcrumb a {
+    text-decoration: none;
+    color: var(--mint);
+}
+
+.category-box {
+    background: #fff;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+}
+
+.accordion-button:not(.collapsed) {
+    background: #ffeadd;
+    color: #7d2f00;
+}
+
+.zoom-wrap {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    background: #fff;
+}
+
+#zoomLens {
+    position: absolute;
+    border: 2px solid var(--brand);
+    width: 120px;
+    height: 120px;
+    display: none;
+    background: rgba(232, 93, 4, 0.15);
+    pointer-events: none;
+}
+
+#zoomResult {
+    margin-top: 16px;
+    width: 100%;
+    max-width: 420px;
+    height: 280px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background-color: #fff;
+    background-repeat: no-repeat;
+    display: none;
+}
+
+.form-panel {
+    max-width: 620px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 10px 28px rgba(17, 24, 39, 0.08);
+    padding: 26px;
+}
+
+/* ===== ADVANCED FOOTER ===== */
+.site-footer {
+    background: #111827;
+    color: #d1d5db;
+    margin-top: 60px;
+    font-size: 0.9rem;
+}
+
+.footer-top {
+    border-bottom: 1px solid #374151;
+}
+
+.footer-brand {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #f97316;
+    letter-spacing: -0.5px;
+}
+
+.footer-desc {
+    color: #9ca3af;
+    line-height: 1.7;
+    font-size: 0.88rem;
+}
+
+.footer-heading {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #f97316;
+    display: inline-block;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+.footer-links li a {
+    color: #9ca3af;
+    text-decoration: none;
+    transition: color 0.2s, padding-left 0.2s;
+    display: inline-block;
+}
+
+.footer-links li a:hover {
+    color: #f97316;
+    padding-left: 6px;
+}
+
+.footer-contact {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-contact li {
+    color: #9ca3af;
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.social-links .social-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: #1f2937;
+    border: 1px solid #374151;
+    border-radius: 50%;
+    color: #d1d5db;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.8rem;
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.social-links .social-btn:hover {
+    background: #f97316;
+    border-color: #f97316;
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+.footer-newsletter .form-control {
+    background: #1f2937;
+    border: 1px solid #374151;
+    color: #fff;
+    border-radius: 6px 0 0 6px;
+}
+
+.footer-newsletter .form-control::placeholder {
+    color: #6b7280;
+}
+
+.footer-newsletter .form-control:focus {
+    background: #1f2937;
+    color: #fff;
+    border-color: #f97316;
+    box-shadow: none;
+}
+
+.btn-newsletter {
+    background: #f97316;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 0 6px 6px 0;
+    transition: background 0.2s;
+    white-space: nowrap;
+}
+
+.btn-newsletter:hover {
+    background: #ea6c0a;
+    color: #fff;
+}
+
+.footer-bottom {
+    background: #0d1117;
+    color: #6b7280;
+    font-size: 0.85rem;
+}
+
+.footer-bottom p {
+    color: #6b7280;
+}
+
+.prep-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #fff 0%, #fff2e8 52%, #ffe3bf 100%);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    box-shadow: 0 22px 60px rgba(232, 93, 4, 0.12);
+}
+
+.prep-hero h1 {
+    font-family: "Baloo 2", cursive;
+    font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.prep-hero::after {
+    content: "";
+    position: absolute;
+    right: -50px;
+    bottom: -60px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 209, 102, 0.55) 0%, rgba(255, 209, 102, 0) 72%);
+}
+
+.prep-stat {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    text-align: center;
+    padding: 16px 10px;
+    box-shadow: 0 10px 22px rgba(31, 42, 55, 0.06);
+}
+
+.prep-stat span {
+    display: block;
+    color: var(--brand);
+    font-size: 1.35rem;
+    font-weight: 800;
+}
+
+.prep-stat small {
+    color: var(--ink-soft);
+}
+
+.prep-topic-count {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(31, 42, 55, 0.05);
+}
+
+.mcq-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 0 12px 30px rgba(31, 42, 55, 0.06);
+}
+
+.mcq-card.spotlight {
+    border-color: #f3b04e;
+    box-shadow: 0 18px 40px rgba(243, 176, 78, 0.26);
+}
+
+.mcq-head {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.mcq-memory {
+    margin: 12px 0;
+    background: linear-gradient(135deg, var(--sky) 0%, #f7fdff 100%);
+    border: 1px dashed #9bcbe6;
+    border-radius: 14px;
+    padding: 10px 12px;
+    color: #0d5270;
+    font-size: 0.9rem;
+}
+
+.mcq-memory strong {
+    color: #0b3f57;
+}
+
+.mcq-options {
+    margin: 0;
+    padding-left: 0;
+    list-style: none;
+}
+
+.mcq-options li {
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    background: #fafafa;
+}
+
+.mcq-options li.correct-option {
+    border-color: #a7f3d0;
+    background: #ecfdf5;
+}
+
+.answer-reveal {
+    margin-top: 12px;
+    border: 1px solid #ffe0bd;
+    border-radius: 14px;
+    background: #fff8ef;
+    overflow: hidden;
+}
+
+.answer-reveal summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 12px 14px;
+    font-weight: 700;
+    color: #8a4b07;
+}
+
+.answer-reveal summary::-webkit-details-marker {
+    display: none;
+}
+
+.answer-panel {
+    padding: 0 14px 14px;
+}
+
+.mcq-explain {
+    color: #334155;
+    font-size: 0.92rem;
+}
+
+.qa-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: 0 10px 24px rgba(31, 42, 55, 0.05);
+}
+
+.source-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: #475569;
+}
+
+.source-chip::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--brand);
+}
+
+.qa-prompt {
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.qa-reveal {
+    border: 1px solid #d7e6ef;
+    border-radius: 14px;
+    background: #f7fbfe;
+    overflow: hidden;
+}
+
+.qa-reveal summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 11px 14px;
+    font-weight: 700;
+    color: #0f4c6d;
+}
+
+.qa-reveal summary::-webkit-details-marker {
+    display: none;
+}
+
+.qa-answer {
+    padding: 0 14px 14px;
+    color: #334155;
+}
+
+@media (max-width: 768px) {
+    .logo-text {
+        font-size: 28px;
+    }
+
+    .banner-img {
+        height: 250px;
+    }
+
+    #zoomResult {
+        height: 220px;
+    }
+}
+
+</style>
+</head>
+<body>
+    <main class="py-4">
+        <div class="container">
+            <div class="prep-hero p-4 p-md-5 mb-4">
+                <h1 class="mb-2">Web Design & Development Question Bank</h1>
+                <p class="mb-3">Complete practice set for NSDA Level 3 exam: HTML, CSS, Bootstrap, JavaScript, WordPress, Localhost, and Website Basics.</p>
+                <div class="row g-3">
+                    <div class="col-md-3 col-6">
+                        <div class="prep-stat">
+                            <span id="totalMcq">500</span>
+                            <small>Total MCQ</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="prep-stat">
+                            <span id="totalShortQa">120</span>
+                            <small>Short Q&A</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="prep-stat">
+                            <span>30%</span>
+                            <small>Website Basic + Localhost</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="prep-stat">
+                            <span id="curatedMcqCount">0</span>
+                            <small>New Curated MCQ Added</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <section class="mb-4">
+                <div class="row g-3">
+                    <div class="col-md-8 mx-auto">
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="mcqSearch" placeholder="Search by topic or keyword...">
+                            <button class="btn btn-search" type="button" id="searchBtn">Search</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-4">
+                <div class="row g-3 align-items-end">
+                    <div class="col-lg-3 col-md-6">
+                        <label for="topicFilter" class="form-label fw-semibold">Filter by Topic</label>
+                        <select id="topicFilter" class="form-select">
+                            <option value="all">All Topics</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <label for="levelFilter" class="form-label fw-semibold">Filter by Level</label>
+                        <select id="levelFilter" class="form-select">
+                            <option value="all">All Levels</option>
+                            <option value="Basic">Basic</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <label for="sourceFilter" class="form-label fw-semibold">Filter by Source</label>
+                        <select id="sourceFilter" class="form-select">
+                            <option value="all">All Sources</option>
+                            <option value="Curated">New Curated Exam Set</option>
+                            <option value="Generated">Previous Generated Bank</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="prep-topic-count p-3">
+                            <h6 class="mb-2">Topic Distribution</h6>
+                            <div id="topicCounts" class="small"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-5">
+                <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                    <h3 class="section-title mb-0">MCQ Practice Set</h3>
+                    <p class="mb-0 small text-muted">Page <span id="currentMcqPage">1</span></p>
+                </div>
+                <div id="mcqList" class="mcq-list"></div>
+                <div class="d-flex justify-content-center gap-2 mt-3">
+                    <button class="btn btn-outline-secondary btn-sm" id="prevMcqBtn" type="button">Previous</button>
+                    <button class="btn btn-outline-secondary btn-sm" id="nextMcqBtn" type="button">Next</button>
+                </div>
+            </section>
+
+            <section class="pb-4">
+                <h3 class="section-title mb-3">Written Section / Short Questions & Answers</h3>
+                <p class="qa-prompt">Read the question first, answer in your head, then open the simple answer.</p>
+                <div id="shortQaList" class="row g-3"></div>
+                <div class="text-center mt-3">
+                    <button class="btn btn-add-cart" id="loadMoreQa" type="button">Load More Q&A</button>
+                </div>
+            </section>
+        </div>
+    </main>
+    <script>
+const topicPlan = [
+    { topic: "Website Basics", count: 100 },
+    { topic: "Localhost", count: 50 },
+    { topic: "HTML", count: 90 },
+    { topic: "CSS", count: 80 },
+    { topic: "Bootstrap", count: 60 },
+    { topic: "JavaScript", count: 70 },
+    { topic: "WordPress", count: 50 }
+];
+
+const topicConcepts = {
+    "Website Basics": [
+        { term: "domain name", correct: "A domain maps a human-readable name to an IP address through DNS.", expl: "Domain names let users access websites without memorizing IP addresses." },
+        { term: "web hosting", correct: "Web hosting stores website files on a server that is accessible on the internet.", expl: "Without hosting, your site files are not publicly available." },
+        { term: "HTTP request", correct: "A browser sends an HTTP request to ask a server for resources.", expl: "Every page load starts with one or more requests." },
+        { term: "HTTPS", correct: "HTTPS encrypts traffic between client and server using TLS.", expl: "Encryption protects data from interception." },
+        { term: "frontend", correct: "Frontend is the visual part users interact with in the browser.", expl: "HTML, CSS, and JavaScript mainly build frontend interfaces." },
+        { term: "backend", correct: "Backend handles server logic, data processing, and database operations.", expl: "Backend code runs on the server, not in the browser UI." },
+        { term: "responsive design", correct: "Responsive design adapts layout to different screen sizes.", expl: "It improves usability on mobile, tablet, and desktop." },
+        { term: "SEO", correct: "SEO improves a website so search engines can understand and rank it better.", expl: "Good SEO increases organic visibility." },
+        { term: "website navigation", correct: "Navigation helps users move between pages and sections efficiently.", expl: "Clear menu structure improves user experience." },
+        { term: "website performance", correct: "Performance optimization reduces load time and improves responsiveness.", expl: "Fast pages reduce bounce rates." }
+    ],
+    "Localhost": [
+        { term: "localhost", correct: "Localhost points to the local machine, usually using 127.0.0.1.", expl: "It is commonly used for local development and testing." },
+        { term: "local server", correct: "A local server runs web services on your computer for development.", expl: "Tools like XAMPP or Laragon provide local server stacks." },
+        { term: "port number", correct: "A port identifies a service endpoint, such as 80 for HTTP.", expl: "A host can run many services on different ports." },
+        { term: "virtual host", correct: "A virtual host maps custom local domains to project folders.", expl: "It allows multiple projects on one local server." },
+        { term: "phpMyAdmin", correct: "phpMyAdmin is a web interface for managing MySQL or MariaDB databases.", expl: "It helps inspect tables, queries, and backups." },
+        { term: "hosts file", correct: "The hosts file maps hostnames to IP addresses before DNS lookup.", expl: "It is useful for local domain mapping during development." },
+        { term: "database import", correct: "Database import restores SQL data into a local database server.", expl: "It helps mirror production data for testing." },
+        { term: "debug mode", correct: "Debug mode shows detailed error messages for troubleshooting.", expl: "It should be disabled in production environments." },
+        { term: "local deployment", correct: "Local deployment means running the website on local infrastructure for testing.", expl: "It validates features before live release." },
+        { term: "environment config", correct: "Environment configuration stores settings like DB credentials per environment.", expl: "Separate config prevents accidental production changes." }
+    ],
+    "HTML": [
+        { term: "semantic tags", correct: "Semantic tags describe content meaning, such as header, main, and footer.", expl: "Semantic structure improves accessibility and SEO." },
+        { term: "form element", correct: "A form collects user input and can submit data to a server.", expl: "Inputs, labels, and validation attributes are core form parts." },
+        { term: "label tag", correct: "A label links text with a form control using the for attribute.", expl: "Labels improve usability and accessibility." },
+        { term: "alt attribute", correct: "The alt attribute provides alternate text for images.", expl: "Alt text is important for screen readers and broken images." },
+        { term: "meta viewport", correct: "The viewport meta tag controls scaling and layout on mobile devices.", expl: "Responsive pages usually include width=device-width." },
+        { term: "anchor tag", correct: "The anchor tag creates hyperlinks using the href attribute.", expl: "Links are core to navigation between pages and resources." },
+        { term: "table structure", correct: "Tables are structured with table, thead, tbody, tr, th, and td elements.", expl: "Proper structure improves readability and semantics." },
+        { term: "block elements", correct: "Block elements typically start on a new line and take full available width.", expl: "Examples include div, p, and section." },
+        { term: "inline elements", correct: "Inline elements flow within text and take only necessary width.", expl: "Examples include span, a, and strong." },
+        { term: "doctype", correct: "The doctype declaration tells the browser to use standards mode.", expl: "Modern pages use <!DOCTYPE html>." }
+    ],
+    "CSS": [
+        { term: "selector", correct: "A selector targets HTML elements to apply style rules.", expl: "Selectors can target by tag, class, id, and attributes." },
+        { term: "specificity", correct: "Specificity decides which CSS rule wins when multiple rules match.", expl: "ID selectors are generally stronger than class selectors." },
+        { term: "box model", correct: "The box model includes content, padding, border, and margin.", expl: "Sizing and spacing depend on these layers." },
+        { term: "flexbox", correct: "Flexbox provides one-dimensional layout control for alignment and distribution.", expl: "It is useful for rows, columns, and centering." },
+        { term: "grid", correct: "CSS Grid provides two-dimensional layout with rows and columns.", expl: "Grid is ideal for complex responsive layouts." },
+        { term: "media query", correct: "Media queries apply styles based on device or viewport conditions.", expl: "They are essential for responsive design." },
+        { term: "position", correct: "The position property controls how an element is placed in the layout.", expl: "Common values include static, relative, absolute, and fixed." },
+        { term: "z-index", correct: "z-index controls stacking order for positioned elements.", expl: "Higher values appear above lower values." },
+        { term: "pseudo-class", correct: "Pseudo-classes style elements in specific states, like hover or focus.", expl: "They help create interaction feedback." },
+        { term: "transition", correct: "Transitions animate property changes over a defined duration.", expl: "They make UI interactions smoother." }
+    ],
+    "Bootstrap": [
+        { term: "container", correct: "A Bootstrap container provides responsive fixed-width or fluid layout wrappers.", expl: "Containers are the base of Bootstrap grid layouts." },
+        { term: "grid system", correct: "Bootstrap grid uses rows and columns based on a 12-column system.", expl: "You can combine col classes for responsive layouts." },
+        { term: "breakpoints", correct: "Bootstrap breakpoints define responsive behavior at specific viewport widths.", expl: "Classes like col-md and col-lg apply by breakpoint." },
+        { term: "utility classes", correct: "Utility classes quickly apply spacing, display, color, and alignment styles.", expl: "They reduce custom CSS for common styling tasks." },
+        { term: "navbar", correct: "Bootstrap navbar builds responsive navigation components.", expl: "It supports collapse behavior on smaller screens." },
+        { term: "card component", correct: "Cards display grouped content with optional header, body, and footer.", expl: "Cards are commonly used for products and blog posts." },
+        { term: "modal", correct: "A modal is a dialog overlay used for focused interaction.", expl: "Bootstrap modals require JavaScript for toggling." },
+        { term: "carousel", correct: "Carousel cycles through content slides with controls and indicators.", expl: "Bootstrap provides auto and manual slide options." },
+        { term: "accordion", correct: "Accordion shows collapsible content panels in a stacked format.", expl: "Only one panel can stay open if configured by parent." },
+        { term: "form validation", correct: "Bootstrap provides classes to style valid and invalid form states.", expl: "You can combine browser validation with Bootstrap feedback UI." }
+    ],
+    "JavaScript": [
+        { term: "variable scope", correct: "Scope defines where variables are accessible in code.", expl: "let and const are block-scoped, var is function-scoped." },
+        { term: "function", correct: "A function is a reusable block of code that performs a task.", expl: "Functions can accept parameters and return values." },
+        { term: "event listener", correct: "An event listener runs callback logic when a specific event occurs.", expl: "Common events include click, input, and submit." },
+        { term: "DOM manipulation", correct: "DOM manipulation updates page structure, content, or styles using JavaScript.", expl: "It powers dynamic front-end behavior." },
+        { term: "array method", correct: "Array methods like map, filter, and reduce process list data efficiently.", expl: "They improve readability compared to manual loops." },
+        { term: "object", correct: "An object stores key-value pairs for structured data.", expl: "Objects model entities and related properties." },
+        { term: "JSON", correct: "JSON is a text format used to exchange structured data.", expl: "APIs commonly send and receive JSON payloads." },
+        { term: "async", correct: "Async code handles tasks that complete later without blocking UI.", expl: "Promises and async/await simplify asynchronous workflows." },
+        { term: "error handling", correct: "try...catch handles runtime exceptions gracefully.", expl: "Error handling prevents complete app failure." },
+        { term: "localStorage", correct: "localStorage stores key-value data in the browser persistently.", expl: "Data remains after refresh until explicitly removed." }
+    ],
+    "WordPress": [
+        { term: "theme", correct: "A WordPress theme controls the website's layout and visual presentation.", expl: "Themes can be customized through settings and templates." },
+        { term: "plugin", correct: "A plugin extends WordPress functionality without changing core files.", expl: "Examples include SEO, form, and cache plugins." },
+        { term: "post vs page", correct: "Posts are time-based entries, while pages are usually static content.", expl: "Blogs use posts; About or Contact uses pages." },
+        { term: "custom post type", correct: "Custom post types store structured content beyond default posts and pages.", expl: "Useful for portfolios, products, and events." },
+        { term: "widget", correct: "Widgets add content blocks to sidebars or widget-ready areas.", expl: "They are managed in the WordPress admin area." },
+        { term: "permalink", correct: "Permalinks define the URL format for WordPress content.", expl: "Clean permalinks are better for users and SEO." },
+        { term: "child theme", correct: "A child theme inherits a parent theme and allows safe customization.", expl: "It prevents changes from being overwritten on updates." },
+        { term: "media library", correct: "The media library stores uploaded images, videos, and documents.", expl: "You can organize and reuse files in posts and pages." },
+        { term: "user roles", correct: "User roles define permissions such as Administrator, Editor, and Subscriber.", expl: "Role-based access improves content workflow and security." },
+        { term: "backup", correct: "Backup is a copy of files and database for recovery.", expl: "Regular backups reduce risk from errors or attacks." }
+    ]
+};
+
+const levelCycle = ["Basic", "Intermediate", "Advanced"];
+const questionPatterns = [
+    "Which statement is correct about {term} in {topic}?",
+    "For exam preparation, choose the best definition of {term} in {topic}.",
+    "In a practical project, what is true about {term} in {topic}?",
+    "Select the most accurate concept of {term} from {topic}."
+];
+
+const shortQuestionPatterns = [
+    "What is {term}?",
+    "Why is {term} important in {topic}?",
+    "When should you use {term}?"
+];
+
+const importedMcqs = [
+    {
+        topic: "JavaScript",
+        level: "Advanced",
+        question: "How do you ensure accessibility compliance when integrating JavaScript libraries into web applications?",
+        options: [
+            "By ignoring accessibility guidelines",
+            "By following web accessibility standards, using ARIA roles, and testing with screen readers and assistive technologies",
+            "By using only plain HTML",
+            "By minimizing the use of JavaScript"
+        ],
+        answerIndex: 1,
+        explanation: "Accessibility requires standards-based markup, ARIA when needed, keyboard support, and real testing with assistive technologies."
+    },
+    {
+        topic: "Website Basics",
+        level: "Basic",
+        question: "Which image format supports transparency and is commonly used for web graphics and images with transparent backgrounds?",
+        options: ["PSD", "PNG", "JPG", "GIF"],
+        answerIndex: 1,
+        explanation: "PNG is widely used for lossless web graphics and supports transparency."
+    },
+    {
+        topic: "JavaScript",
+        level: "Basic",
+        question: "What are single-line and multi-line comments in JavaScript?",
+        options: [
+            "// for single-line, /* */ for multi-line",
+            "<!-- --> for single-line and multi-line",
+            "# for single-line, triple quotes for multi-line",
+            "// for single-line, HTML comments for multi-line"
+        ],
+        answerIndex: 0,
+        explanation: "JavaScript uses // for single-line comments and /* ... */ for block comments."
+    },
+    {
+        topic: "JavaScript",
+        level: "Basic",
+        question: "Which option best lists the basic JavaScript data types?",
+        options: [
+            "Number, String, Boolean, Object, Array",
+            "Number, String, Boolean, Undefined, Null, Object",
+            "Integer, Float, String, Boolean, Object",
+            "Char, String, Boolean, Object, Array"
+        ],
+        answerIndex: 1,
+        explanation: "JavaScript primitives include number, string, boolean, undefined, null, symbol, and bigint. Objects are reference types."
+    },
+    {
+        topic: "JavaScript",
+        level: "Basic",
+        question: "How do you check the data type of a variable in JavaScript?",
+        options: ["typeof variable", "instanceof variable", "variable.type", "checkType(variable)"],
+        answerIndex: 0,
+        explanation: "The typeof operator returns the type of a variable, such as string, number, or undefined."
+    },
+    {
+        topic: "JavaScript",
+        level: "Basic",
+        question: "Which option contains arithmetic operators in JavaScript?",
+        options: ["+, -, *, /", "+, -, *, /, &&, ||", "++, --, +=, =", "==, ===, !=, !=="],
+        answerIndex: 0,
+        explanation: "Arithmetic operators perform mathematical operations like addition, subtraction, multiplication, and division."
+    },
+    {
+        topic: "Localhost",
+        level: "Basic",
+        question: "When setting up a local web development environment, which protocol is typically used by the browser or server to load web pages?",
+        options: ["FTP", "SSH", "HTTP", "SMTP"],
+        answerIndex: 2,
+        explanation: "Local development environments usually serve pages over HTTP."
+    },
+    {
+        topic: "HTML",
+        level: "Basic",
+        question: "Which HTML5 element provides a container for navigation links?",
+        options: ["<menu>", "<nav>", "<section>", "<aside>"],
+        answerIndex: 1,
+        explanation: "The nav element is the semantic container for navigation links."
+    },
+    {
+        topic: "HTML",
+        level: "Intermediate",
+        question: "What is the semantic difference between <strong> and <b> tags?",
+        options: [
+            "There is no difference",
+            "<strong> implies importance, while <b> is mostly visual",
+            "<b> implies importance, while <strong> is purely stylistic",
+            "Both are deprecated"
+        ],
+        answerIndex: 1,
+        explanation: "strong conveys semantic importance, while b is mainly a presentation hint."
+    },
+    {
+        topic: "CSS",
+        level: "Intermediate",
+        question: "In Flexbox, which property allows a flex item to shrink if necessary?",
+        options: ["flex-grow", "flex-shrink", "flex-basis", "align-items"],
+        answerIndex: 1,
+        explanation: "flex-shrink controls how a flex item reduces size when space is limited."
+    },
+    {
+        topic: "CSS",
+        level: "Advanced",
+        question: "In CSS Grid, what does repeat(auto-fit, minmax(200px, 1fr)) achieve?",
+        options: [
+            "Fixes all columns to 200px",
+            "Creates flexible columns that fill available space",
+            "Adds spacing between grid items",
+            "Aligns items to the left"
+        ],
+        answerIndex: 1,
+        explanation: "auto-fit and minmax create responsive columns that expand or wrap based on available space."
+    },
+    {
+        topic: "Bootstrap",
+        level: "Basic",
+        question: "What advantages do frameworks like Bootstrap or Tailwind CSS provide?",
+        options: [
+            "Smaller database size",
+            "Predefined responsive design and faster prototyping",
+            "More secure backend authentication",
+            "Automatic browser-based version control"
+        ],
+        answerIndex: 1,
+        explanation: "Frameworks speed up UI work with reusable utilities, components, and responsive patterns."
+    },
+    {
+        topic: "Website Basics",
+        level: "Intermediate",
+        question: "When optimizing images for the web, which factor most directly affects both quality and loading speed?",
+        options: ["File path", "Resolution", "Color depth", "Layer mask"],
+        answerIndex: 1,
+        explanation: "Resolution strongly affects image detail and also impacts file size and load performance."
+    },
+    {
+        topic: "CSS",
+        level: "Advanced",
+        question: "Which selector is generally the least performant for the browser to render?",
+        options: [".menu li a", "#menu a", "a:hover", "div > a"],
+        answerIndex: 0,
+        explanation: "Long descendant selectors usually require broader matching work than more direct selectors."
+    },
+    {
+        topic: "JavaScript",
+        level: "Advanced",
+        question: "What will be logged by const { a = 5, b = 10 } = { a: 7 }; console.log(a, b);?",
+        options: ["5 10", "7 10", "7 undefined", "undefined 10"],
+        answerIndex: 1,
+        explanation: "a is taken from the object as 7, while b falls back to its default value 10."
+    },
+    {
+        topic: "JavaScript",
+        level: "Advanced",
+        question: "What will be logged by an async function that logs 1, awaits Promise.resolve(), then logs 2, while the outer code logs 3 after calling it?",
+        options: ["1 -> 2 -> 3", "1 -> 3 -> 2", "3 -> 1 -> 2", "2 -> 1 -> 3"],
+        answerIndex: 1,
+        explanation: "The code before await runs first, then synchronous outer code runs, then the awaited microtask resumes."
+    },
+    {
+        topic: "JavaScript",
+        level: "Basic",
+        question: "How do you generate random numbers in JavaScript?",
+        options: ["Using math.random()", "Using random()", "Using getrandom()", "Using generateRandom()"],
+        answerIndex: 0,
+        explanation: "Math.random() returns a pseudo-random number between 0 and 1."
+    },
+    {
+        topic: "JavaScript",
+        level: "Basic",
+        question: "How do you create a multiline string in JavaScript?",
+        options: ["Using double quotes", "Using backticks", "Using parentheses", "Using single quotes"],
+        answerIndex: 1,
+        explanation: "Template literals use backticks and support multiline strings natively."
+    },
+    {
+        topic: "JavaScript",
+        level: "Intermediate",
+        question: "Which statement correctly describes let, const, and class introduced in ES6?",
+        options: [
+            "let is for block-scoped variables, const for constants, class for class syntax",
+            "let is for global variables, const is only for arrays, class replaces functions",
+            "let is for functions, const is for block comments, class is for arrays",
+            "let is for objects only, const is for globals, class is for constants"
+        ],
+        answerIndex: 0,
+        explanation: "ES6 introduced block-scoped let and const, plus class syntax for cleaner object-oriented patterns."
+    },
+    {
+        topic: "JavaScript",
+        level: "Basic",
+        question: "What is jQuery and what is its main purpose in web development?",
+        options: [
+            "A CSS framework",
+            "A JavaScript library for simplifying DOM manipulation, event handling, and animation",
+            "A backend framework",
+            "A database management system"
+        ],
+        answerIndex: 1,
+        explanation: "jQuery simplifies common frontend scripting tasks with a concise API."
+    },
+    {
+        topic: "HTML",
+        level: "Basic",
+        question: "What is the purpose of the alt attribute in HTML image tags?",
+        options: [
+            "It sets the image alignment",
+            "It defines the image size",
+            "It provides alternative text for accessibility and fallback",
+            "It controls animation"
+        ],
+        answerIndex: 2,
+        explanation: "Alt text is important for screen readers and when images cannot be displayed."
+    },
+    {
+        topic: "CSS",
+        level: "Basic",
+        question: "Which CSS property is used to control the spacing between lines of text?",
+        options: ["text-spacing", "line-spacing", "letter-spacing", "line-height"],
+        answerIndex: 3,
+        explanation: "line-height controls the vertical spacing between lines of text."
+    },
+    {
+        topic: "CSS",
+        level: "Basic",
+        question: "What does the z-index property in CSS control?",
+        options: [
+            "The size of an element",
+            "The stacking order of elements",
+            "The opacity of an element",
+            "The text rotation angle"
+        ],
+        answerIndex: 1,
+        explanation: "z-index determines which positioned element appears on top of another."
+    },
+    {
+        topic: "HTML",
+        level: "Basic",
+        question: "Which HTML tag is used to define a table row?",
+        options: ["<tr>", "<td>", "<th>", "<table>"],
+        answerIndex: 0,
+        explanation: "A table row is defined with the tr tag."
+    },
+    {
+        topic: "JavaScript",
+        level: "Intermediate",
+        question: "What does querySelector() do in JavaScript?",
+        options: [
+            "It selects multiple elements by class name only",
+            "It selects the first element matching a CSS selector",
+            "It selects only by ID",
+            "It selects all elements of a tag name"
+        ],
+        answerIndex: 1,
+        explanation: "querySelector returns the first matching element using CSS selector syntax."
+    },
+    {
+        topic: "JavaScript",
+        level: "Advanced",
+        question: "How does the Fetch API compare to Axios for making HTTP requests in JavaScript?",
+        options: [
+            "Fetch is a native promise-based API, while Axios is a third-party library with extra features",
+            "Fetch is for CSS and Axios is for HTML",
+            "Fetch is synchronous and Axios is asynchronous",
+            "Fetch is a database tool and Axios is a UI library"
+        ],
+        answerIndex: 0,
+        explanation: "Fetch is built-in, while Axios adds conveniences like interceptors and automatic JSON handling."
+    },
+    {
+        topic: "Website Basics",
+        level: "Advanced",
+        question: "How does GraphQL differ from RESTful APIs?",
+        options: [
+            "GraphQL is a frontend framework",
+            "GraphQL lets clients request exactly the data they need, while REST typically exposes fixed endpoints",
+            "GraphQL uses CSS-style selectors",
+            "GraphQL is used only for styling"
+        ],
+        answerIndex: 1,
+        explanation: "GraphQL gives clients flexible query control, while REST usually relies on resource-based endpoints."
+    },
+    {
+        topic: "JavaScript",
+        level: "Intermediate",
+        question: "How do you run a Node.js script from the command line?",
+        options: ["npm run script.js", "node script.js", "run script.js", "execute script.js"],
+        answerIndex: 1,
+        explanation: "The node command executes a JavaScript file with the Node.js runtime."
+    },
+    {
+        topic: "JavaScript",
+        level: "Intermediate",
+        question: "What is the purpose of package.json in a Node.js project?",
+        options: [
+            "To list all images in a project",
+            "To configure only the web server",
+            "To store environment variables only",
+            "To manage project metadata, scripts, and dependencies"
+        ],
+        answerIndex: 3,
+        explanation: "package.json defines dependencies, scripts, project info, and other package metadata."
+    },
+    {
+        topic: "Website Basics",
+        level: "Intermediate",
+        question: "What role do CDNs play in distributing JavaScript libraries in web applications?",
+        options: [
+            "They store only HTML files",
+            "They host and distribute libraries for fast and reliable delivery",
+            "They manage relational databases",
+            "They replace application servers"
+        ],
+        answerIndex: 1,
+        explanation: "CDNs reduce latency by serving static assets from geographically distributed servers."
+    }
+];
+
+const importedWrittenQa = [
+    {
+        topic: "Website Basics",
+        question: "Which code editor do you prefer for web design and development projects, and why?",
+        answer: "VS Code is a strong choice because it offers extensions, debugging tools, Git integration, terminal access, and strong support for HTML, CSS, JavaScript, and PHP workflows."
+    },
+    {
+        topic: "Website Basics",
+        question: "Can you explain the basic purpose of FTP software in web development?",
+        answer: "FTP software is used to transfer files between a local computer and a remote web server. It helps upload, update, and manage website files after development."
+    },
+    {
+        topic: "HTML",
+        question: "How do you create an HTML login form with a submit button?",
+        answer: "Create a form element with username and password inputs and add a button with type='submit'. Example: form > label + input + label + input + button."
+    },
+    {
+        topic: "Website Basics",
+        question: "When should you consider using SVG images?",
+        answer: "Use SVG for icons, logos, charts, and illustrations that need to stay sharp at any size. SVG is lightweight and scales without losing quality."
+    },
+    {
+        topic: "CSS",
+        question: "How do you apply multiple CSS classes to a single HTML element?",
+        answer: "Add multiple class names inside the class attribute separated by spaces, such as: <div class='card featured shadow'></div>."
+    },
+    {
+        topic: "JavaScript",
+        question: "How do you create functions in JavaScript?",
+        answer: "You can create functions with the function keyword or arrow syntax. Example: function greet(name) { return 'Hello ' + name; }"
+    },
+    {
+        topic: "HTML",
+        question: "How do you create an ordered list in HTML?",
+        answer: "Use the ol tag with nested li elements. Example: <ol><li>Item 1</li><li>Item 2</li></ol>."
+    },
+    {
+        topic: "JavaScript",
+        question: "What are arrays and objects in JavaScript?",
+        answer: "An array stores ordered values by index, such as [1, 2, 3]. An object stores key-value pairs, such as { name: 'Alice', age: 25 }."
+    },
+    {
+        topic: "JavaScript",
+        question: "How do you handle conditional statements in JavaScript?",
+        answer: "Use if, else if, else, switch, and sometimes the ternary operator depending on the complexity of the condition."
+    },
+    {
+        topic: "JavaScript",
+        question: "What is the Document Object Model (DOM) in JavaScript?",
+        answer: "The DOM is a tree-like representation of an HTML document. JavaScript uses it to read, update, add, remove, and style page elements dynamically."
+    },
+    {
+        topic: "Website Basics",
+        question: "What is the purpose of having an ICT code of conduct in a workplace environment?",
+        answer: "It ensures responsible, safe, professional, and ethical use of digital systems, including data privacy, security, respectful communication, and correct system usage."
+    },
+    {
+        topic: "Website Basics",
+        question: "Describe how to use mail merge in a word processing application and its typical use case.",
+        answer: "Mail merge combines a main document with a data source to generate many personalized documents, such as letters, certificates, result sheets, or invitations."
+    },
+    {
+        topic: "Website Basics",
+        question: "What steps are involved in setting up a basic folder structure for a web design project?",
+        answer: "Create a project root folder, keep HTML files in the root, and add separate folders such as css, js, images, and assets to keep the project organized and maintainable."
+    },
+    {
+        topic: "HTML",
+        question: "What is the difference between section, article, and div elements?",
+        answer: "section groups related thematic content, article contains self-contained content like a post or news item, and div is a generic container mainly used for layout or styling."
+    },
+    {
+        topic: "Website Basics",
+        question: "Explain the difference between raster and vector images with one example each.",
+        answer: "Raster images are pixel-based and lose quality when enlarged, such as JPEG or PNG. Vector images use mathematical paths and scale cleanly, such as SVG."
+    },
+    {
+        topic: "CSS",
+        question: "What is the difference between relative units like em and rem and absolute units like px in CSS?",
+        answer: "Relative units change based on surrounding context or root font size, while absolute units like px remain fixed regardless of parent sizing."
+    },
+    {
+        topic: "JavaScript",
+        question: "Define an array and explain how looping through an array can be done using the forEach() method.",
+        answer: "An array stores multiple values in order. The forEach() method runs a callback once for every item in the array, which is useful for display or processing tasks."
+    },
+    {
+        topic: "JavaScript",
+        question: "What is the use of addEventListener(), and how does it differ from using the onclick attribute?",
+        answer: "addEventListener attaches one or more event handlers without overwriting others and keeps JavaScript separate from HTML, while onclick is more limited and usually supports only one inline handler."
+    },
+    {
+        topic: "JavaScript",
+        question: "Explain the purpose of forEach() and map() in JavaScript. How do they differ in output?",
+        answer: "forEach() runs a function for each item and returns nothing useful, while map() transforms each item and returns a brand-new array of results."
+    },
+    {
+        topic: "CSS",
+        question: "Explain how the z-index property works and why it may not work as expected in some cases.",
+        answer: "z-index controls stacking order, but it only works properly within positioning and stacking contexts. If an element is static or inside another stacking context, results may seem unexpected."
+    },
+    {
+        topic: "JavaScript",
+        question: "What is the difference between == and === operators in JavaScript, and why is it generally better to use ===?",
+        answer: "== performs type coercion before comparison, while === checks both value and type. Using === is safer because it avoids unexpected coercion bugs."
+    },
+    {
+        topic: "CSS",
+        question: "Explain how Flexbox helps in creating responsive web layouts.",
+        answer: "Flexbox makes alignment, spacing, wrapping, and resizing easier in one dimension, so layouts adapt more smoothly across mobile, tablet, and desktop screens."
+    },
+    {
+        topic: "CSS",
+        question: "What are the main advantages and disadvantages of using a CSS framework instead of writing custom CSS from scratch?",
+        answer: "Frameworks speed up development and provide consistency and responsiveness, but they can add extra code, reduce design uniqueness, and sometimes limit fine-grained customization."
+    },
+    {
+        topic: "CSS",
+        question: "Explain the difference between position: absolute, position: relative, and position: fixed.",
+        answer: "relative moves an element relative to its normal position, absolute positions it relative to the nearest positioned ancestor, and fixed positions it relative to the viewport so it stays visible during scrolling."
+    },
+    {
+        topic: "JavaScript",
+        question: "What is the purpose of the bind() method in JavaScript?",
+        answer: "bind() creates a new function with a fixed this context and optional preset arguments, which is useful in callbacks and event handlers."
+    },
+    {
+        topic: "CSS",
+        question: "Describe the use of media queries in responsive web design.",
+        answer: "Media queries apply different CSS rules based on screen width, orientation, resolution, or device characteristics so layouts adapt to different devices."
+    },
+    {
+        topic: "JavaScript",
+        question: "Describe the purpose of try...catch in JavaScript. How does it improve error handling in a program?",
+        answer: "try...catch lets code handle runtime errors gracefully, preventing the whole script from breaking and allowing fallback logic, logging, or user-friendly messages."
+    },
+    {
+        topic: "JavaScript",
+        question: "Give an example of using for...of with an array.",
+        answer: "Example: const colors = ['red', 'blue']; for (const color of colors) { console.log(color); }"
+    },
+    {
+        topic: "JavaScript",
+        question: "What is the difference between synchronous and asynchronous JavaScript? Give one example of each.",
+        answer: "Synchronous code runs in sequence and waits for each task to finish. Asynchronous code lets other work continue while waiting, such as fetch(), setTimeout(), or Promise-based logic."
+    },
+    {
+        topic: "JavaScript",
+        question: "What is the purpose of the DOM, and how does JavaScript interact with it?",
+        answer: "The DOM exposes HTML elements as objects, and JavaScript interacts with it by selecting elements, changing text, styles, attributes, and handling events dynamically."
+    },
+    {
+        topic: "Localhost",
+        question: "How do VPNs enhance intranet security and connectivity?",
+        answer: "VPNs encrypt data in transit and allow secure remote access to internal resources over the internet through a protected private tunnel."
+    },
+    {
+        topic: "Website Basics",
+        question: "What tools and software are commonly needed for web design?",
+        answer: "Common tools include a code editor like VS Code, a browser like Chrome, design tools like Figma or Adobe XD, and sometimes a local server tool such as XAMPP, Laragon, or MAMP."
+    },
+    {
+        topic: "Website Basics",
+        question: "What are the common types of websites?",
+        answer: "The common categories are static websites, dynamic websites, and interactive websites."
+    },
+    {
+        topic: "Website Basics",
+        question: "Name two FTP clients used in web development.",
+        answer: "Popular FTP clients include FileZilla and Cyberduck."
+    },
+    {
+        topic: "HTML",
+        question: "What are the basic components of an HTML document?",
+        answer: "A basic HTML document includes the doctype declaration, html, head, and body elements, with metadata in head and visible content inside body."
+    },
+    {
+        topic: "HTML",
+        question: "How do you create a hyperlink in HTML?",
+        answer: "Use the anchor tag with an href attribute, such as <a href='https://example.com'>Visit Example</a>."
+    },
+    {
+        topic: "HTML",
+        question: "How can you add an image to a webpage using HTML?",
+        answer: "Use the img tag with src and alt attributes, such as <img src='image.jpg' alt='Description'>."
+    },
+    {
+        topic: "CSS",
+        question: "How can you link an external CSS file to an HTML document?",
+        answer: "Use the link tag inside the head section, for example: <link rel='stylesheet' href='styles.css'>."
+    },
+    {
+        topic: "HTML",
+        question: "What is the purpose of the meta tag in HTML?",
+        answer: "Meta tags provide document metadata such as character encoding, viewport settings for responsive design, SEO descriptions, and author information."
+    }
+];
+
+const mcqPerPage = 20;
+let allMcqs = [];
+let filteredMcqs = [];
+let currentPage = 1;
+let allShortQa = [];
+let shortQaVisible = 18;
+let answersVisible = false;
+
+const topicMemoryMap = {
+    "Website Basics": "Know the map before starting the journey.",
+    "Localhost": "Practice in your own room before going on stage.",
+    "HTML": "Build the skeleton first.",
+    "CSS": "Dress the skeleton neatly.",
+    "Bootstrap": "Use ready-made blocks to move faster.",
+    "JavaScript": "Press the magic button to make things react.",
+    "WordPress": "Build faster with smart tools and templates."
+};
+
+function getMemoryHook(item) {
+    return topicMemoryMap[item.topic] || "Break the idea into a small picture and connect it to the topic.";
+}
+
+function normalizeQuestion(text) {
+    return text.toLowerCase().replace(/\s+/g, " ").replace(/[^a-z0-9<>\-\s]/g, "").trim();
+}
+
+function dedupeByQuestion(items) {
+    const seen = new Set();
+    return items.filter((item) => {
+        const key = normalizeQuestion(item.question);
+        if (seen.has(key)) {
+            return false;
+        }
+        seen.add(key);
+        return true;
+    });
+}
+
+function shuffleOptions(options, correctText, seed) {
+    const ordered = [...options];
+    for (let i = 0; i < ordered.length; i += 1) {
+        const j = (i + seed) % ordered.length;
+        const temp = ordered[i];
+        ordered[i] = ordered[j];
+        ordered[j] = temp;
+    }
+    return {
+        options: ordered,
+        answerIndex: ordered.findIndex((option) => option === correctText)
+    };
+}
+
+function buildMcqs() {
+    const bank = [];
+    let id = 1;
+
+    topicPlan.forEach((plan) => {
+        const concepts = topicConcepts[plan.topic];
+        for (let i = 0; i < plan.count; i += 1) {
+            const concept = concepts[i % concepts.length];
+            const level = levelCycle[i % levelCycle.length];
+            const pattern = questionPatterns[i % questionPatterns.length];
+
+            const wrongA = concepts[(i + 1) % concepts.length].correct;
+            const wrongB = concepts[(i + 2) % concepts.length].correct;
+            const wrongC = concepts[(i + 3) % concepts.length].correct;
+            const optionPool = [concept.correct, wrongA, wrongB, wrongC];
+            const shuffled = shuffleOptions(optionPool, concept.correct, i + concepts.length);
+
+            bank.push({
+                id,
+                topic: plan.topic,
+                level,
+                question: pattern.replace("{term}", concept.term).replace("{topic}", plan.topic),
+                options: shuffled.options,
+                answerIndex: shuffled.answerIndex,
+                explanation: concept.expl,
+                source: "Generated"
+            });
+            id += 1;
+        }
+    });
+
+    return bank;
+}
+
+function buildShortQa() {
+    const output = [];
+    let id = 1;
+
+    topicPlan.forEach((plan) => {
+        const concepts = topicConcepts[plan.topic];
+        const qaCount = Math.max(10, Math.round(plan.count * 0.24));
+        for (let i = 0; i < qaCount; i += 1) {
+            const concept = concepts[i % concepts.length];
+            const pattern = shortQuestionPatterns[i % shortQuestionPatterns.length];
+            output.push({
+                id,
+                topic: plan.topic,
+                question: pattern.replace("{term}", concept.term).replace("{topic}", plan.topic),
+                answer: concept.expl,
+                source: "Generated"
+            });
+            id += 1;
+        }
+    });
+
+    return output.slice(0, 120);
+}
+
+function buildCuratedMcqs() {
+    return importedMcqs.map((item, index) => ({
+        ...item,
+        id: index + 1,
+        source: "Curated"
+    }));
+}
+
+function buildCuratedWrittenQa() {
+    return importedWrittenQa.map((item, index) => ({
+        ...item,
+        id: index + 1,
+        source: "Curated"
+    }));
+}
+
+function buildMergedMcqs() {
+    const curated = buildCuratedMcqs();
+    const generated = buildMcqs();
+    return [...curated, ...generated].map((item, index) => ({
+        ...item,
+        id: index + 1
+    }));
+}
+
+function buildMergedShortQa() {
+    const curated = buildCuratedWrittenQa();
+    const generated = buildShortQa();
+    return [...curated, ...generated].map((item, index) => ({
+        ...item,
+        id: index + 1
+    }));
+}
+
+function renderTopicSummary() {
+    const topicCounts = document.getElementById("topicCounts");
+    const topicFilter = document.getElementById("topicFilter");
+    if (!topicCounts || !topicFilter) {
+        return;
+    }
+
+    topicCounts.innerHTML = "";
+    topicPlan.forEach((plan) => {
+        const line = document.createElement("div");
+        line.textContent = plan.topic + ": " + plan.count + " MCQ";
+        topicCounts.appendChild(line);
+
+        const option = document.createElement("option");
+        option.value = plan.topic;
+        option.textContent = plan.topic;
+        topicFilter.appendChild(option);
+    });
+}
+
+function getFilters() {
+    const topicFilter = document.getElementById("topicFilter");
+    const levelFilter = document.getElementById("levelFilter");
+    const sourceFilter = document.getElementById("sourceFilter");
+    const searchInput = document.getElementById("mcqSearch");
+
+    return {
+        topic: topicFilter ? topicFilter.value : "all",
+        level: levelFilter ? levelFilter.value : "all",
+        source: sourceFilter ? sourceFilter.value : "all",
+        keyword: searchInput ? searchInput.value.trim().toLowerCase() : ""
+    };
+}
+
+function applyFilters() {
+    const filters = getFilters();
+    filteredMcqs = allMcqs.filter((mcq) => {
+        const topicOk = filters.topic === "all" || mcq.topic === filters.topic;
+        const levelOk = filters.level === "all" || mcq.level === filters.level;
+        const sourceOk = filters.source === "all" || mcq.source === filters.source;
+        const textBlob = (mcq.question + " " + mcq.topic + " " + mcq.level + " " + mcq.explanation + " " + mcq.options.join(" ")).toLowerCase();
+        const keywordOk = filters.keyword.length === 0 || textBlob.includes(filters.keyword);
+        return topicOk && levelOk && sourceOk && keywordOk;
+    });
+
+    currentPage = 1;
+    renderMcqs();
+}
+
+function renderMcqs() {
+    const list = document.getElementById("mcqList");
+    const currentPageTag = document.getElementById("currentMcqPage");
+    const prevBtn = document.getElementById("prevMcqBtn");
+    const nextBtn = document.getElementById("nextMcqBtn");
+
+    if (!list || !currentPageTag || !prevBtn || !nextBtn) {
+        return;
+    }
+
+    const totalPages = Math.max(1, Math.ceil(filteredMcqs.length / mcqPerPage));
+    if (currentPage > totalPages) {
+        currentPage = totalPages;
+    }
+
+    const start = (currentPage - 1) * mcqPerPage;
+    const pageItems = filteredMcqs.slice(start, start + mcqPerPage);
+    list.innerHTML = "";
+
+    if (pageItems.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "alert alert-warning";
+        empty.textContent = "No MCQ found for the selected filters.";
+        list.appendChild(empty);
+    }
+
+    pageItems.forEach((mcq) => {
+        const card = document.createElement("article");
+        card.className = "mcq-card mb-3";
+        card.setAttribute("data-mcq-card-id", String(mcq.id));
+
+        const optionsHtml = mcq.options.map((option, index) => {
+            const label = String.fromCharCode(65 + index);
+            const isCorrect = answersVisible && index === mcq.answerIndex;
+            const answerClass = isCorrect ? "correct-option" : "";
+            return "<li class='" + answerClass + "'><strong>" + label + ".</strong> " + option + "</li>";
+        }).join("");
+
+        const revealLabel = answersVisible ? "Answers are open. Tap to hide this card only." : "Reveal answer + memory trick";
+
+        card.innerHTML = ""
+            + "<div class='mcq-head'>"
+            + "<span class='badge text-bg-dark'>Q" + mcq.id + "</span> "
+            + "<span class='badge text-bg-secondary'>" + mcq.topic + "</span> "
+            + "<span class='badge text-bg-info'>" + mcq.level + "</span> "
+            + "<span class='badge text-bg-warning'>" + mcq.source + "</span>"
+            + "</div>"
+            + "<h6 class='mt-2 mb-2'>" + mcq.question + "</h6>"
+            + "<div class='mcq-memory'><strong>Memory hook:</strong> " + getMemoryHook(mcq) + "</div>"
+            + "<ul class='mcq-options'>" + optionsHtml + "</ul>"
+            + "<details class='answer-reveal'" + (answersVisible ? " open" : "") + ">"
+            + "<summary>" + revealLabel + "</summary>"
+            + "<div class='answer-panel'>"
+            + "<p class='mcq-explain mb-2'><strong>Correct answer:</strong> " + String.fromCharCode(65 + mcq.answerIndex) + "</p>"
+            + "<p class='mcq-explain mb-0'><strong>Why it sticks:</strong> " + mcq.explanation + "</p>"
+            + "</div>"
+            + "</details>";
+
+        list.appendChild(card);
+    });
+
+    currentPageTag.textContent = String(currentPage) + " / " + String(totalPages);
+    prevBtn.disabled = currentPage <= 1;
+    nextBtn.disabled = currentPage >= totalPages;
+}
+
+function renderShortQa() {
+    const container = document.getElementById("shortQaList");
+    const loadBtn = document.getElementById("loadMoreQa");
+    if (!container || !loadBtn) {
+        return;
+    }
+
+    container.innerHTML = "";
+    const visible = allShortQa.slice(0, shortQaVisible);
+
+    visible.forEach((item) => {
+        const col = document.createElement("div");
+        col.className = "col-lg-6";
+        col.innerHTML = ""
+            + "<div class='qa-card h-100'>"
+            + "<div class='source-chip mb-2'>" + item.source + " | " + item.topic + "</div>"
+            + "<p class='mb-2'><strong>Q" + item.id + " (" + item.topic + "):</strong> " + item.question + "</p>"
+            + "<details class='qa-reveal'" + (answersVisible ? " open" : "") + ">"
+            + "<summary>Open simple answer</summary>"
+            + "<div class='qa-answer'><strong>Answer:</strong> " + item.answer + "</div>"
+            + "</details>"
+            + "</div>";
+        container.appendChild(col);
+    });
+
+    if (shortQaVisible >= allShortQa.length) {
+        loadBtn.disabled = true;
+        loadBtn.textContent = "All Short Q&A Loaded";
+    } else {
+        loadBtn.disabled = false;
+        loadBtn.textContent = "Load More Q&A";
+    }
+}
+
+function bindEvents() {
+    const topicFilter = document.getElementById("topicFilter");
+    const levelFilter = document.getElementById("levelFilter");
+    const sourceFilter = document.getElementById("sourceFilter");
+    const searchInput = document.getElementById("mcqSearch");
+    const searchBtn = document.getElementById("searchBtn");
+    const prevBtn = document.getElementById("prevMcqBtn");
+    const nextBtn = document.getElementById("nextMcqBtn");
+    const loadQaBtn = document.getElementById("loadMoreQa");
+
+    if (topicFilter) {
+        topicFilter.addEventListener("change", applyFilters);
+    }
+    if (levelFilter) {
+        levelFilter.addEventListener("change", applyFilters);
+    }
+    if (sourceFilter) {
+        sourceFilter.addEventListener("change", applyFilters);
+    }
+    if (searchInput) {
+        searchInput.addEventListener("keydown", (event) => {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                applyFilters();
+            }
+        });
+    }
+    if (searchBtn) {
+        searchBtn.addEventListener("click", applyFilters);
+    }
+    if (prevBtn) {
+        prevBtn.addEventListener("click", () => {
+            currentPage -= 1;
+            renderMcqs();
+        });
+    }
+    if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+            currentPage += 1;
+            renderMcqs();
+        });
+    }
+    if (loadQaBtn) {
+        loadQaBtn.addEventListener("click", () => {
+            shortQaVisible += 18;
+            renderShortQa();
+        });
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    const totalMcqTag = document.getElementById("totalMcq");
+    const totalShortQaTag = document.getElementById("totalShortQa");
+    const curatedMcqCountTag = document.getElementById("curatedMcqCount");
+
+    const curatedMcqs = buildCuratedMcqs();
+
+    allMcqs = buildMergedMcqs();
+    filteredMcqs = [...allMcqs];
+    allShortQa = buildMergedShortQa();
+
+    if (totalMcqTag) {
+        totalMcqTag.textContent = String(allMcqs.length);
+    }
+    if (totalShortQaTag) {
+        totalShortQaTag.textContent = String(allShortQa.length);
+    }
+    if (curatedMcqCountTag) {
+        curatedMcqCountTag.textContent = String(curatedMcqs.length);
+    }
+
+    renderTopicSummary();
+    bindEvents();
+    renderMcqs();
+    renderShortQa();
+});
+
+</script>
+</body>
+</html>
+
