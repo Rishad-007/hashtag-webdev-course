@@ -965,6 +965,27 @@ code, .code-inline {
     color: #64748b;
 }
 
+.footer-social {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.footer-social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #64748b;
+    text-decoration: none;
+    font-size: 0.82rem;
+    transition: color 0.2s;
+}
+
+.footer-social-link:hover {
+    color: var(--clr-brand);
+}
+
 .footer-bottom {
     padding: 20px 0;
     text-align: center;
